@@ -1,0 +1,659 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package Apps;
+
+import Config.KoneksiDatabase;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
+import java.awt.Toolkit;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.text.SimpleDateFormat;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import Apps.Obat;
+import static com.sun.org.apache.xalan.internal.xsltc.compiler.util.Type.Int;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.DefaultListModel;
+
+
+/**
+ *
+ * @author Acer
+ */
+public class Resep extends javax.swing.JFrame {
+    private Connection conn = KoneksiDatabase.getConnection();
+    private DefaultTableModel tabmode;
+    private java.util.Date date;  
+    public String jenisvar = "";
+    public String hargavar = "";
+
+    public class Obat {
+    private int id;
+    private String nama;
+    private String harga;
+    private String jenis;
+
+    public Obat(int id, String nama, String harga, String jenis) {
+        this.id = id;
+        this.nama = nama;
+        this.harga = harga;
+        this.jenis = jenis;
+    }
+
+    public int getId() { return id; }
+    public String getNama() { return nama; }
+    public String getHarga() { return harga; }
+    public String getJenis() { return jenis; }
+
+@Override
+public String toString() {
+    return nama;
+}
+
+}
+
+    public void loadComboBox() {
+    String query = "SELECT id_obat, nama_obat, harga, jenis FROM obat";
+
+    try {
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(query);
+
+        comboobatrsp.removeAllItems();  // kosongkan dulu
+
+        while (rs.next()) {
+            Obat obat = new Obat(
+                rs.getInt("id_obat"),
+                rs.getString("nama_obat"),
+                rs.getString("harga"),
+                rs.getString("jenis")
+            );
+
+            comboobatrsp.addItem(obat);  // masukkan objek Obat ke ComboBox
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+}
+
+ // Tambahkan inner class ini di dalam class Resep
+       protected void aktif (){
+        jpembuatan.setEnabled(true);
+        iddokter.setEnabled(true);
+        idrekam.setEnabled(true);
+        namapasien.setEnabled(true);
+        comboobatrsp.setEnabled(true);
+        jumlahobat.setEnabled(true);
+        catatan.setEnabled(true);
+    }
+    
+    protected void kosong (){
+        jpembuatan.setEnabled(true);
+        iddokter.setEnabled(true);
+        idrekam.setEnabled(true);
+        namapasien.setEnabled(true);
+        comboobatrsp.setEnabled(true);
+        jumlahobat.setEnabled(true);
+        catatan.setEnabled(true);
+    }
+    
+        protected void datatable() throws SQLException{
+        Object[] Baris ={"Tanggal Resep","ID Resep","ID Rekam", "Nama Pasien","Id Dokter","Nama Obat", "Jenis Obat", "Jumlah Obat","harga","catatan"};
+        tabmode = new DefaultTableModel(null,  Baris);
+        tabelresep.setModel (tabmode);
+        String sql = "select * from resep";
+        try{
+            java.sql.Statement stat = conn.createStatement();
+            ResultSet hasil = stat.executeQuery(sql);
+            while(hasil.next()){
+                String a = hasil.getString("tanggal_resep");
+                String b = hasil.getString("id_resep1");
+                String c= hasil.getString("id_rekam");
+                String d= hasil.getString("nama_pasien");
+                String e = hasil.getString("id_dokter");
+                String f = hasil.getString("nama_obat");
+                String g = hasil.getString("jenis");
+                String h = hasil.getString("jumlah_obat");
+                String i = hasil.getString("harga");
+                String j = hasil.getString("catatan");
+                
+                String[] data={a,b,c,d,e,f,g,h,i,j };
+                tabmode.addRow(data);
+            }
+        } catch (Exception e){
+          JOptionPane.showMessageDialog(null, "Gagal load data: " + e.getMessage());
+          e.printStackTrace();
+        }
+        }
+        
+        
+      
+
+        
+        public Resep() throws SQLException {
+        setUndecorated(true); 
+        comboobatrsp = new javax.swing.JComboBox<>();
+
+        initComponents(); 
+        setFullScreen();
+       
+        datatable();
+     loadComboBox();
+        }
+    
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        buttonGroup1 = new javax.swing.ButtonGroup();
+        buttonGroup2 = new javax.swing.ButtonGroup();
+        buttonGroup3 = new javax.swing.ButtonGroup();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        lblnamapasien = new javax.swing.JLabel();
+        idresep = new javax.swing.JTextField();
+        iddokter = new javax.swing.JTextField();
+        idrekam = new javax.swing.JTextField();
+        namapasien = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        catatan = new javax.swing.JTextArea();
+        jumlahobat = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        cariobat = new javax.swing.JTextField();
+        jButton1 = new javax.swing.JButton();
+        buttoninput = new javax.swing.JButton();
+        bcarirekam = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tabelresep = new javax.swing.JTable();
+        CloseButton = new javax.swing.JButton();
+        jLabel11 = new javax.swing.JLabel();
+        jpembuatan = new com.toedter.calendar.JDateChooser();
+        jLabel5 = new javax.swing.JLabel();
+        jenisobat = new javax.swing.JTextField();
+        jLabel12 = new javax.swing.JLabel();
+        hargaobat = new javax.swing.JTextField();
+        bcaridokter = new javax.swing.JButton();
+        try {
+            comboobatrsp =(javax.swing.JComboBox)java.beans.Beans.instantiate(getClass().getClassLoader(), "Apps.Resep_comboobatrsp");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+
+        jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 48)); // NOI18N
+        jLabel1.setText("Pendataan Resep Obat Pasien");
+
+        jLabel2.setText("ID Resep");
+
+        jLabel3.setText("ID Dokter");
+
+        jLabel4.setText("ID Rekam");
+
+        lblnamapasien.setText("Nama Pasien");
+
+        idresep.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                idresepActionPerformed(evt);
+            }
+        });
+
+        idrekam.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                idrekamActionPerformed(evt);
+            }
+        });
+
+        jLabel7.setText("Nama Obat");
+
+        jLabel8.setText("Jumlah Obat");
+
+        jLabel9.setText("Catatan");
+
+        catatan.setColumns(20);
+        catatan.setRows(5);
+        jScrollPane1.setViewportView(catatan);
+
+        jLabel10.setText("Cari Obat");
+
+        cariobat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cariobatActionPerformed(evt);
+            }
+        });
+
+        jButton1.setText("Cari");
+
+        buttoninput.setText("Input Resep");
+        buttoninput.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                buttoninputActionPerformed(evt);
+            }
+        });
+
+        bcarirekam.setText("Cari");
+        bcarirekam.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                bcarirekamActionPerformed(evt);
+            }
+        });
+
+        jButton4.setText("Print Resep");
+
+        tabelresep.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tabelresep.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tabelresepMouseClicked(evt);
+            }
+        });
+        jScrollPane3.setViewportView(tabelresep);
+
+        CloseButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/CloseButton.png"))); // NOI18N
+        CloseButton.setBorder(null);
+        CloseButton.setBorderPainted(false);
+        CloseButton.setContentAreaFilled(false);
+        CloseButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        CloseButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CloseButtonActionPerformed(evt);
+            }
+        });
+
+        jLabel11.setText("Tanggal Pembuatan Resep");
+
+        jLabel5.setText("Jenis Obat");
+
+        jLabel12.setText("Harga");
+
+        bcaridokter.setText("Cari");
+        bcaridokter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                bcaridokterActionPerformed(evt);
+            }
+        });
+
+        comboobatrsp.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                comboobatrspItemStateChanged(evt);
+            }
+        });
+        comboobatrsp.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                comboobatrspMouseClicked(evt);
+            }
+        });
+        comboobatrsp.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                comboobatrspActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(74, 74, 74)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(213, 213, 213)
+                                .addComponent(jLabel10))
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel4)
+                            .addComponent(lblnamapasien))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(24, 24, 24)
+                                        .addComponent(jLabel1))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jpembuatan, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGroup(layout.createSequentialGroup()
+                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                                    .addComponent(idrekam, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 339, Short.MAX_VALUE)
+                                                    .addComponent(namapasien, javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addComponent(cariobat)
+                                                    .addComponent(iddokter, javax.swing.GroupLayout.Alignment.LEADING))
+                                                .addGap(83, 83, 83)
+                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addComponent(bcarirekam)
+                                                    .addComponent(jButton1)
+                                                    .addComponent(bcaridokter)))
+                                            .addComponent(idresep, javax.swing.GroupLayout.PREFERRED_SIZE, 339, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(218, 218, 218)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel5)
+                                            .addComponent(jLabel7)
+                                            .addComponent(jLabel9)
+                                            .addComponent(jLabel8)
+                                            .addComponent(jLabel12))
+                                        .addGap(206, 206, 206)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(hargaobat)
+                                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE)
+                                            .addComponent(jenisobat)
+                                            .addComponent(jumlahobat, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE)
+                                            .addComponent(comboobatrsp, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                .addGap(286, 286, 286)
+                                .addComponent(CloseButton, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(53, 53, 53))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(jButton4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(buttoninput, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 124, Short.MAX_VALUE))
+                                .addGap(0, 0, Short.MAX_VALUE))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addGap(0, 0, Short.MAX_VALUE))))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 1529, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(74, 74, 74)
+                        .addComponent(jLabel11)))
+                .addGap(0, 426, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1)
+                        .addGap(69, 69, 69)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jpembuatan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(idresep, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel2))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(idrekam, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4)
+                            .addComponent(bcarirekam))
+                        .addGap(4, 4, 4)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblnamapasien)
+                            .addComponent(namapasien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(129, 129, 129)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel7)
+                            .addComponent(comboobatrsp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(jumlahobat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(7, 7, 7))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(jLabel8)
+                                .addGap(12, 12, 12))))
+                    .addComponent(CloseButton))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(23, 23, 23)
+                        .addComponent(jLabel3))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(23, 23, 23)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(iddokter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(bcaridokter))
+                                .addGap(1, 1, 1))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jenisobat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel5))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(hargaobat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel12))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel9)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(117, 117, 117)
+                        .addComponent(jButton4)
+                        .addGap(62, 62, 62)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(85, 85, 85)
+                        .addComponent(buttoninput)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cariobat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton1)
+                            .addComponent(jLabel10))))
+                .addContainerGap(137, Short.MAX_VALUE))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void idresepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_idresepActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_idresepActionPerformed
+
+    private void idrekamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_idrekamActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_idrekamActionPerformed
+
+    private void bcarirekamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bcarirekamActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_bcarirekamActionPerformed
+
+    private void buttoninputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttoninputActionPerformed
+        // TODO add your handling code here:
+
+    }//GEN-LAST:event_buttoninputActionPerformed
+
+    private void CloseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CloseButtonActionPerformed
+        new Dashboard();
+        this.dispose();       // TODO add your handling code here:
+    }//GEN-LAST:event_CloseButtonActionPerformed
+
+    private void tabelresepMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabelresepMouseClicked
+if (evt.getClickCount() == 2) { // Double click
+            //pilihobatActionPerformed(null);
+        }
+        int selectedRow = tabelresep.getSelectedRow();
+
+// Format tanggal dari String ke java.util.Date
+try {
+    String tgl = tabmode.getValueAt(selectedRow, 0).toString(); // Kolom tanggal resep (bukan 1!)
+    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+    java.util.Date tanggal = sdf.parse(tgl);
+    jpembuatan.setDate(tanggal);
+} catch (Exception e) {
+    e.printStackTrace();
+    JOptionPane.showMessageDialog(this, "Gagal memproses tanggal: " + e.getMessage());
+}
+
+// Set data ke input form berdasarkan urutan kolom yang benar
+idresep.setText(tabmode.getValueAt(selectedRow, 1).toString());        // ID Resep
+idrekam.setText(tabmode.getValueAt(selectedRow, 2).toString());        // Nama Pasien (kalau memang ID Rekam)
+namapasien.setText(tabmode.getValueAt(selectedRow, 3).toString());
+iddokter.setText(tabmode.getValueAt(selectedRow, 4).toString()); // ID Obat
+String namaObat = tabmode.getValueAt(selectedRow, 5).toString();
+DefaultListModel<String> model = new DefaultListModel<>();
+model.addElement(namaObat);
+//listnamaobat.setModel(model);
+jumlahobat.setText(tabmode.getValueAt(selectedRow, 6).toString());   
+jenisobat.setText(tabmode.getValueAt(selectedRow, 7).toString());// Jumlah Obat
+catatan.setText(tabmode.getValueAt(selectedRow, 8).toString());        // Catatan
+
+    }//GEN-LAST:event_tabelresepMouseClicked
+
+    private void cariobatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cariobatActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cariobatActionPerformed
+
+    private void bcaridokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bcaridokterActionPerformed
+        // TODO add your handling code here:
+
+    }//GEN-LAST:event_bcaridokterActionPerformed
+
+    private void comboobatrspActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboobatrspActionPerformed
+// TODO add your handling code here:
+    }//GEN-LAST:event_comboobatrspActionPerformed
+
+    private void comboobatrspMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_comboobatrspMouseClicked
+    // TODO add your handling code here:
+    }//GEN-LAST:event_comboobatrspMouseClicked
+
+    private void comboobatrspItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_comboobatrspItemStateChanged
+comboobatrsp.addActionListener(new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        Obat selected = (Obat) comboobatrsp.getSelectedItem();
+        if (selected != null) {
+            hargaobat.setText(selected.getHarga());
+            jenisobat.setText(selected.getJenis());
+        }
+    }
+});
+    // TODO add your handling code here:
+    }//GEN-LAST:event_comboobatrspItemStateChanged
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(Resep.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(Resep.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(Resep.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(Resep.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    new Resep().setVisible(true);
+                } catch (SQLException ex) {
+                    Logger.getLogger(Resep.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+        });
+    }
+    private void setFullScreen() {
+        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        if (gd.isFullScreenSupported()) {
+            gd.setFullScreenWindow(this); // Atur fullscreen
+        } else {
+            // Jika tidak didukung, gunakan ukuran layar
+            Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+            setSize(screenSize.width, screenSize.height);
+            setExtendedState(JFrame.MAXIMIZED_BOTH); // Alternatif fullscreen
+        }
+    }   
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton CloseButton;
+    private javax.swing.JButton bcaridokter;
+    private javax.swing.JButton bcarirekam;
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.ButtonGroup buttonGroup2;
+    private javax.swing.ButtonGroup buttonGroup3;
+    private javax.swing.JButton buttoninput;
+    private javax.swing.JTextField cariobat;
+    private javax.swing.JTextArea catatan;
+    private javax.swing.JComboBox<Obat> comboobatrsp;
+    private javax.swing.JTextField hargaobat;
+    private javax.swing.JTextField iddokter;
+    private javax.swing.JTextField idrekam;
+    private javax.swing.JTextField idresep;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JTextField jenisobat;
+    private com.toedter.calendar.JDateChooser jpembuatan;
+    private javax.swing.JTextField jumlahobat;
+    private javax.swing.JLabel lblnamapasien;
+    private javax.swing.JTextField namapasien;
+    private javax.swing.JTable tabelresep;
+    // End of variables declaration//GEN-END:variables
+
+
+}
